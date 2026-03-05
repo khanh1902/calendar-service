@@ -5,11 +5,14 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.Instant;
-import java.time.OffsetDateTime;
-import java.util.Date;
 
 @Entity
-@Table(name = "calendar_events")
+@Table(
+        name = "calendar_events",
+        indexes = {
+                @Index(name = "idx_calendar_events_owner_time", columnList = "owner_id, start_at, end_at")
+        }
+)
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
